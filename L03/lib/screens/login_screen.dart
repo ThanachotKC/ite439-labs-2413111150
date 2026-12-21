@@ -1,0 +1,194 @@
+// ============================================================
+// L03 · Lab ส่วนที่ 1 — ประกอบหน้า Login (ข้อ 1–3)
+// ชื่อ-สกุล:นาย ธนโชติ คำชา  รหัสนักศึกษา: 2413111150
+// ============================================================
+//
+// ก่อนเริ่ม: เปิด lib/main.dart แก้เป็น  const int kScreen = 2;  › Ctrl + S › กด R ใน terminal
+// ดูแบบที่ต้องทำตาม: เปิดไฟล์ design/login_design.png ค้างไว้คู่กับ VS Code
+//
+// วิธีทำ: เขียนแทนบรรทัด // TODO ทีละข้อ ตามลำดับ 1 → 2 → 3
+//         ทุกครั้งที่แก้ › Ctrl + S › พิมพ์ r ใน terminal ที่รันแอป (hot reload) ดูผลทีละนิดได้เลย
+//         ผ่านแต่ละข้อ commit ทันที เช่น  git commit -m "L03: ทำข้อ 1 เสร็จ"
+// สี ตัวอักษร และหน้าตาปุ่ม มีให้แล้วใน lib/app_style.dart (AppColors · AppText · AppButtons)
+// ห้ามใช้ Positioned หรือ SizedBox ค่าใหญ่ๆ ดันของให้เข้าที่
+// คำว่า const ไม่ใส่ก็ได้ · ถ้าใส่แล้วขึ้นเส้นแดง Invalid constant value ให้ลบ const ตัวนั้นออก
+// ติดเกิน 5 นาที: เปิด L03/README.md หัวข้อ 6 ใช้ prompt ของข้อนั้นถาม AI ให้อธิบาย (ห้ามขอโค้ดทั้งข้อ)
+
+import 'package:material_ui/material_ui.dart';
+
+import '../app_style.dart';
+
+class LoginScreen extends StatelessWidget {
+  const LoginScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      body: SafeArea(
+        child: Padding(
+          // TODO 1.1 ขอบซ้าย-ขวา 24
+          padding: const EdgeInsets.symmetric(horizontal: 24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // ===== ข้อ 1 ส่วนหัว =====
+
+              // TODO 1.2 เว้นด้านบน 72
+              const SizedBox(height: 72),
+
+              // TODO 1.3 โลโก้ 72 x 72
+              Center(
+                child: Container(
+                  width: 72,
+                  height: 72,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: AppColors.primary,
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: const Text('MR', style: AppText.logo),
+                ),
+              ),
+
+              // TODO 1.4 ชื่อแอปและข้อความใต้ชื่อ
+              const SizedBox(height: 20),
+
+              const Text(
+                'MeetRoom',
+                style: AppText.title,
+                textAlign: TextAlign.center,
+              ),
+
+              const SizedBox(height: 8),
+
+              const Text(
+                'จองห้องประชุมของคณะ',
+                style: AppText.subtitle,
+                textAlign: TextAlign.center,
+              ),
+
+              // ===== ข้อ 2 ช่องกรอกข้อมูล =====
+
+              // TODO 2.1 ช่องอีเมล
+              const SizedBox(height: 40),
+
+              const Text('อีเมล', style: AppText.label),
+
+              const SizedBox(height: 8),
+
+              Container(
+                height: 52,
+                padding: const EdgeInsets.symmetric(horizontal: 14),
+                decoration: BoxDecoration(
+                  border: Border.all(color: AppColors.border, width: 1.5),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Row(
+                  children: [
+                    const Icon(
+                      Icons.mail_outline,
+                      size: 18,
+                      color: AppColors.muted,
+                    ),
+
+                    const SizedBox(width: 10),
+
+                    const Text('you@tni.ac.th', style: AppText.hint),
+                  ],
+                ),
+              ),
+
+              // TODO 2.2 ช่องรหัสผ่าน
+              const SizedBox(height: 16),
+
+              const Text('รหัสผ่าน', style: AppText.label),
+
+              const SizedBox(height: 8),
+
+              Container(
+                height: 52,
+                padding: const EdgeInsets.symmetric(horizontal: 14),
+                decoration: BoxDecoration(
+                  border: Border.all(color: AppColors.border, width: 1.5),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Row(
+                  children: [
+                    const Icon(
+                      Icons.lock_outline,
+                      size: 18,
+                      color: AppColors.muted,
+                    ),
+
+                    const SizedBox(width: 10),
+
+                    const Text('••••••••', style: AppText.hint),
+                  ],
+                ),
+              ),
+
+              // TODO 2.3 ลืมรหัสผ่าน ชิดขวา
+              const SizedBox(height: 12),
+
+              const Align(
+                alignment: Alignment.centerRight,
+                child: Text('ลืมรหัสผ่าน?', style: AppText.link),
+              ),
+
+              // ===== ข้อ 3 ปุ่มและบรรทัดล่าง =====
+
+              // TODO 3.1 ปุ่มเข้าสู่ระบบ
+              const SizedBox(height: 24),
+
+              ElevatedButton(
+                style: AppButtons.primary,
+                onPressed: () {},
+                child: const Text('เข้าสู่ระบบ'),
+              ),
+
+              // TODO 3.2 เส้นคั่น หรือ
+              const SizedBox(height: 16),
+
+              Row(
+                children: [
+                  const Expanded(child: Divider()),
+
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    child: Text('หรือ', style: AppText.small),
+                  ),
+
+                  const Expanded(child: Divider()),
+                ],
+              ),
+
+              // TODO 3.3 ปุ่มเข้าสู่ระบบด้วยบัญชีคณะ
+              const SizedBox(height: 16),
+
+              OutlinedButton(
+                style: AppButtons.outline,
+                onPressed: () {},
+                child: const Text('เข้าสู่ระบบด้วยบัญชีคณะ'),
+              ),
+
+              // TODO 3.4 ข้อความสมัครสมาชิกอยู่ล่างสุด
+              const Spacer(),
+
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Text('ยังไม่มีบัญชี? ', style: AppText.subtitle),
+
+                  const Text('สมัครสมาชิก', style: AppText.link),
+                ],
+              ),
+
+              const SizedBox(height: 28),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
